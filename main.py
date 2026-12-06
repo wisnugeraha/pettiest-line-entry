@@ -21,7 +21,9 @@ OUTPUT_PATH = os.path.join("/output", "entry.txt")
 
 # The entry: a calendar that deletes a meeting, reminds the owner about
 # it anyway, and then blames the owner for missing it. Three small
-# betrayals in one line, each one pettier than the last.
+# betrayals in one line, each one pettier than the last. The pettiness
+# is in the details: the reminder, the deletion, and the blame are all
+# the program's doing, and the human takes the fall for all three.
 ENTRY_LINE = (
     "My calendar reminded me about the meeting it had already deleted, "
     "then asked why I missed it."
@@ -36,6 +38,8 @@ def check(text):
         raise SystemExit("entry is blank or only white space")
     if text != text.strip() or "\n" in text or "\r" in text:
         raise SystemExit("entry must be exactly one line, no surrounding space")
+    if any(ord(ch) < 32 for ch in text):
+        raise SystemExit("entry holds a control character")
     if len(text) > MAX_CHARS:
         raise SystemExit(
             "entry is %d characters, over the %d cap" % (len(text), MAX_CHARS)
